@@ -4,35 +4,64 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Rizqi Aulia Widianto | Design Engineer</title>
-  <meta name="description" content="Design Engineer building interactive web products, motion craft, and developer tools. Remote worldwide (UTC+7)." />
+  <meta name="description" content="Design Engineer building accessible web interfaces, UI motion, and Python CLI tools. Remote worldwide (UTC+7)." />
+  <meta name="author" content="Rizqi Aulia Widianto" />
+  <meta name="theme-color" id="themeColorMeta" content="#F7F6F2" />
+  <link rel="canonical" href="https://rizqiauliawidianto.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23F7F6F2'%20stroke='%23D8D4CA'%20stroke-width='2'/%3E%3Ctext%20x='32'%20y='39'%20text-anchor='middle'%20font-family='Georgia,serif'%20font-size='27'%20font-weight='700'%20letter-spacing='-1'%20fill='%23141413'%3ERW%3C/text%3E%3Crect%20x='14'%20y='47'%20width='36'%20height='5'%20rx='1.5'%20fill='%23B8401F'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Rizqi Aulia Widianto" />
+  <meta property="og:title" content="Rizqi Aulia Widianto | Design Engineer" />
+  <meta property="og:description" content="Design Engineer building accessible web interfaces, UI motion, and Python CLI tools. Remote worldwide (UTC+7)." />
+  <meta property="og:url" content="https://rizqiauliawidianto.github.io/" />
+  <meta property="og:image" content="https://rizqiauliawidianto.github.io/og-card.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Rizqi Aulia Widianto, Design Engineer portfolio featuring AgentBus Cockpit UX Exploration, UI Motion Craft, and Remote Lead Engine" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rizqi Aulia Widianto | Design Engineer" />
+  <meta name="twitter:description" content="Design Engineer building accessible web interfaces, UI motion, and Python CLI tools. Remote worldwide (UTC+7)." />
+  <meta name="twitter:image" content="https://rizqiauliawidianto.github.io/og-card.png" />
+  <meta name="twitter:image:alt" content="Rizqi Aulia Widianto, Design Engineer portfolio featuring AgentBus Cockpit UX Exploration, UI Motion Craft, and Remote Lead Engine" />
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("rw-theme"); } catch (_e) {}
+      var dark = saved ? saved === "dark" : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      var meta = document.getElementById("themeColorMeta");
+      if (meta) meta.setAttribute("content", dark ? "#111214" : "#F7F6F2");
+    })();
+  </script>
   <style>
-    /* =========================================================================
-       Editorial-Instrument Portfolio: Rizqi Aulia Widianto
-       Dials: ENERGY 2 (Balanced) · RHYTHM 3 (Asymmetric editorial) · MOTION 2
-       Palette: Warm archival paper (#F7F6F2) + obsidian ink (#141413) + single
-       deep vermilion accent (#B8401F -> 5.45:1 on white, 4.98:1 on paper).
-       ========================================================================= */
+    /* Portfolio tokens: warm archival paper (#F7F6F2), obsidian ink (#141413),
+       vermilion accent (#B8401F: 5.54:1 on #FFFFFF, 5.12:1 on #F7F6F2). */
     :root {
       color-scheme: light;
       --bg: #F7F6F2;
       --surface: #FFFFFF;
-      --surface-2: #EFECE5;
+      --surface-2: #EAE6DC;
       --ink: #141413;
       --ink2: #4A4945;
       --ink3: #595852;
       --line: #DFDDD5;
       --line-strong: #C6C3B8;
+      --control-border: #8A877D;
+      --control-border-hover: #4A4945;
       --accent: #B8401F;
       --accent-hover: #993317;
       --accent-soft: #FBECE7;
       --accent-ink: #FFFFFF;
       --ok: #136B42;
-      --ok-bg: #E3F4EC;
+      --bad: #B42318;
       --focus: #141413;
+      --focus-on-ink: #B8401F;
       --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
       --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --r-s: 6px;
       --r-m: 12px;
     }
@@ -47,33 +76,95 @@
       --ink3: #9D9B92;
       --line: #2B2E33;
       --line-strong: #3E424A;
-      --accent: #E86F4B;
-      --accent-hover: #F28361;
-      --accent-soft: rgba(232, 111, 75, 0.14);
+      --control-border: #6A707C;
+      --control-border-hover: #9D9B92;
+      --accent: #EE7B58;
+      --accent-hover: #F49070;
+      --accent-soft: rgba(238, 123, 88, 0.12);
       --accent-ink: #111214;
       --ok: #5FD19A;
-      --ok-bg: rgba(95, 209, 154, 0.14);
-      --focus: #E86F4B;
+      --bad: #FF8E80;
+      --focus: #FFFFFF;
+      --focus-on-ink: #EE7B58;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
     body {
       margin: 0;
       background: var(--bg);
       color: var(--ink);
       font-family: var(--sans);
-      font-size: 16px;
+      font-size: 1rem;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--accent-soft);
+      color: var(--ink);
     }
 
     a { color: inherit; }
     button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
     a[href], button { cursor: pointer; }
-    :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+    :disabled, [aria-disabled="true"] { cursor: not-allowed; opacity: 0.6; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    .filter-btn[aria-pressed="true"]:focus-visible,
+    .spec-toggle[aria-pressed="true"]:focus-visible {
+      outline-color: var(--focus-on-ink);
+    }
+
+    code, kbd {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      padding: 0.1em 0.38em;
+      border-radius: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 100;
+      min-height: 44px;
+      padding: 10px 16px;
+      display: inline-flex;
+      align-items: center;
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: var(--r-s);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus-visible { top: 12px; }
 
     .wrap {
       max-width: 1040px;
@@ -86,7 +177,8 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: var(--bg);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: saturate(140%) blur(10px);
       border-bottom: 1px solid var(--line);
     }
     .nav-bar {
@@ -100,56 +192,69 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      min-height: 44px;
+      padding: 6px 0;
       text-decoration: none;
-      font-weight: 650;
-      font-size: 15px;
+      font-weight: 600;
+      font-size: 0.9375rem;
       letter-spacing: -0.01em;
     }
     .brand-mark {
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       border-radius: 6px;
       background: var(--ink);
       color: var(--bg);
       display: grid;
       place-items: center;
       font-family: var(--serif);
-      font-size: 14px;
+      font-size: 0.78rem;
       font-weight: 700;
+      letter-spacing: -0.03em;
       border-bottom: 3px solid var(--accent);
+      flex: none;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .nav-link {
       padding: 8px 12px;
-      min-height: 40px;
+      min-height: 44px;
       display: inline-flex;
       align-items: center;
       text-decoration: none;
-      font-size: 14px;
+      font-size: 0.875rem;
       font-weight: 500;
       color: var(--ink2);
       border-radius: var(--r-s);
-      transition: background 140ms var(--ease), color 140ms var(--ease);
+      transition: background 150ms var(--ease), color 150ms var(--ease);
     }
-    .nav-link:hover { background: var(--surface-2); color: var(--ink); }
-    .theme-btn {
-      padding: 8px 12px;
-      min-height: 40px;
-      border-radius: var(--r-s);
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      font-size: 13.5px;
-      font-weight: 550;
+    .nav-link:hover {
+      background: var(--surface-2);
       color: var(--ink);
-      transition: background 140ms var(--ease);
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
-    .theme-btn:hover { background: var(--surface-2); }
+    .theme-btn {
+      padding: 8px 14px;
+      min-height: 44px;
+      border-radius: var(--r-s);
+      border: 1px solid var(--control-border);
+      background: var(--surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink);
+      transition: background 150ms var(--ease), border-color 150ms var(--ease), transform 140ms var(--ease);
+    }
+    .theme-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--control-border-hover);
+    }
 
-    /* Hero: asymmetric editorial layout, zero eyebrow badge, zero fake stat bar */
+    /* Hero */
     .hero {
       padding: 72px 0 56px;
       border-bottom: 1px solid var(--line);
@@ -163,11 +268,12 @@
     h1 {
       margin: 0;
       font-family: var(--serif);
-      font-size: clamp(36px, 5vw, 56px);
+      font-size: clamp(2.125rem, 4.8vw, 3.375rem);
       line-height: 1.08;
       font-weight: 400;
       letter-spacing: -0.02em;
       color: var(--ink);
+      text-wrap: balance;
     }
     h1 em {
       font-style: italic;
@@ -180,16 +286,18 @@
     }
     .hero-lead {
       margin: 0;
-      font-size: 15.5px;
+      font-size: 0.96875rem;
       color: var(--ink2);
       line-height: 1.62;
+      text-wrap: pretty;
     }
     .avail-line {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       font-family: var(--mono);
-      font-size: 12.5px;
+      font-size: 0.78125rem;
+      font-variant-numeric: tabular-nums;
       color: var(--ink3);
     }
     .avail-dot {
@@ -208,33 +316,53 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       min-height: 44px;
       padding: 10px 18px;
       border-radius: var(--r-s);
       background: var(--accent);
       color: var(--accent-ink);
-      font-size: 14.5px;
+      font-size: 0.90625rem;
       font-weight: 600;
       text-decoration: none;
-      transition: background 140ms var(--ease);
+      transition: background 150ms var(--ease), transform 140ms var(--ease);
     }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       min-height: 44px;
       padding: 10px 16px;
       border-radius: var(--r-s);
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--control-border);
       background: var(--surface);
       color: var(--ink);
-      font-size: 14.5px;
-      font-weight: 550;
+      font-size: 0.90625rem;
+      font-weight: 500;
       text-decoration: none;
-      transition: background 140ms var(--ease);
+      transition: background 150ms var(--ease), border-color 150ms var(--ease), transform 140ms var(--ease);
     }
-    .btn-secondary:hover { background: var(--surface-2); }
+    .btn-secondary:hover {
+      background: var(--surface-2);
+      border-color: var(--control-border-hover);
+    }
+    .btn-primary:active,
+    .btn-secondary:active,
+    .theme-btn:active,
+    .filter-btn:active,
+    .spec-toggle:active {
+      transform: translateY(1px) scale(0.985);
+    }
+    .ext-arrow {
+      display: inline-block;
+      font-size: 0.875em;
+      transition: transform 180ms var(--ease);
+    }
+    a:hover .ext-arrow {
+      transform: translate(2px, -2px);
+    }
 
     /* Section chrome */
     section.block { padding: 64px 0; border-bottom: 1px solid var(--line); }
@@ -250,36 +378,50 @@
     h2 {
       margin: 0;
       font-family: var(--serif);
-      font-size: clamp(26px, 3vw, 34px);
+      font-size: clamp(1.625rem, 3vw, 2.125rem);
       font-weight: 400;
       letter-spacing: -0.015em;
+      text-wrap: balance;
     }
 
     /* Filter tabs */
     .filter-bar {
       display: inline-flex;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .filter-btn {
-      min-height: 38px;
-      padding: 6px 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
       border-radius: var(--r-s);
-      border: 1px solid var(--line);
+      border: 1px solid var(--control-border);
       background: var(--surface);
       color: var(--ink2);
-      font-size: 13.5px;
-      font-weight: 550;
-      transition: background 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 140ms var(--ease);
     }
-    .filter-btn:hover { background: var(--surface-2); color: var(--ink); }
+    .filter-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--control-border-hover);
+      color: var(--ink);
+    }
+    .filter-btn .count {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.78;
+    }
     .filter-btn[aria-pressed="true"] {
       background: var(--ink);
       border-color: var(--ink);
       color: var(--bg);
     }
 
-    /* Varied work showcase (flagship wide + asymmetric pair) */
+    /* Selected work grid */
     .work-stack {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -293,26 +435,47 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      transition: border-color 160ms var(--ease);
+      transition: border-color 180ms var(--ease);
     }
-    .proj:hover { border-color: var(--line-strong); }
+    .proj:hover { border-color: var(--control-border); }
     .proj.flagship {
       grid-column: span 12;
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
       gap: 28px;
       align-items: center;
       padding: 30px;
     }
+    .proj-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
     .proj.half-wide { grid-column: span 7; }
     .proj.half-narrow { grid-column: span 5; }
+    .work-stack[data-visible-count="1"] .proj:not([hidden]),
+    .work-stack[data-filtered="true"] .proj.half-wide:not([hidden]),
+    .work-stack[data-filtered="true"] .proj.half-narrow:not([hidden]) {
+      grid-column: span 12;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .proj.entering {
+        animation: cardIn 200ms var(--ease) both;
+      }
+      @keyframes cardIn {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+
     .proj-meta {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 0.75rem;
       color: var(--ink3);
     }
     .tag {
@@ -328,25 +491,27 @@
     }
     .proj h3 {
       margin: 0;
-      font-size: 21px;
-      font-weight: 650;
+      font-size: 1.3125rem;
+      font-weight: 600;
       letter-spacing: -0.015em;
       line-height: 1.25;
+      text-wrap: balance;
     }
     .proj p {
       margin: 0;
-      font-size: 15px;
+      font-size: 0.9375rem;
       color: var(--ink2);
       line-height: 1.58;
+      text-wrap: pretty;
     }
     .proj-points {
       margin: 0;
       padding-left: 18px;
-      font-size: 14px;
+      font-size: 0.875rem;
       color: var(--ink2);
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
     }
     .proj-actions {
       display: flex;
@@ -355,32 +520,106 @@
       margin-top: auto;
       padding-top: 6px;
     }
+    .empty-state {
+      grid-column: span 12;
+      padding: 24px;
+      border: 1px dashed var(--control-border);
+      border-radius: var(--r-m);
+      text-align: center;
+      color: var(--ink2);
+      font-size: 0.9375rem;
+    }
 
-    /* Flagship mini-artifact diagram (real data from audited contrast fix) */
+    /* Interactive WCAG AA audit specimen box */
     .spec-box {
       background: var(--bg);
       border: 1px solid var(--line);
       border-radius: var(--r-s);
       padding: 18px;
       font-family: var(--mono);
-      font-size: 12.5px;
+      font-size: 0.8125rem;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
+    .spec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .spec-title {
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 0.78125rem;
+    }
+    .spec-seg {
+      display: inline-flex;
+      gap: 4px;
+    }
+    .spec-toggle {
+      min-height: 30px;
+      padding: 3px 9px;
+      border-radius: 4px;
+      border: 1px solid var(--control-border);
+      background: var(--surface);
+      color: var(--ink2);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      transition: background 140ms var(--ease), color 140ms var(--ease), transform 140ms var(--ease);
+    }
+    .spec-toggle[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+    .spec-preview {
+      padding: 10px 12px;
+      border-radius: 4px;
+      background: #E7EAF2;
+      border: 1px solid #CDD2E0;
+      font-family: var(--sans);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
     .spec-row {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--line);
     }
     .spec-row:last-child { border-bottom: 0; padding-bottom: 0; }
     .spec-k { color: var(--ink3); }
-    .spec-v { color: var(--ink); font-weight: 600; text-align: right; }
+    .spec-v {
+      color: var(--ink);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
     .spec-v.ok { color: var(--ok); }
+    .spec-v.bad { color: var(--bad); }
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid rgba(20, 20, 19, 0.25);
+      display: inline-block;
+      flex: none;
+    }
 
-    /* Capabilities typographic ledger (no identical icon cards) */
+    /* Capabilities ledger */
     .ledger {
       border-top: 1px solid var(--line-strong);
     }
@@ -394,25 +633,27 @@
     }
     .ledger-num {
       font-family: var(--mono);
-      font-size: 13px;
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
       color: var(--accent);
-      font-weight: 650;
+      font-weight: 600;
     }
     .ledger-title {
       margin: 0;
-      font-size: 18px;
-      font-weight: 650;
+      font-size: 1.125rem;
+      font-weight: 600;
       letter-spacing: -0.01em;
     }
     .ledger-desc {
       margin: 0;
-      font-size: 15px;
+      font-size: 0.9375rem;
       color: var(--ink2);
+      text-wrap: pretty;
     }
     .ledger-stack {
       margin-top: 8px;
       font-family: var(--mono);
-      font-size: 12.5px;
+      font-size: 0.78125rem;
       color: var(--ink3);
     }
 
@@ -426,7 +667,8 @@
     .contact-lead {
       margin: 10px 0 0;
       color: var(--ink2);
-      font-size: 15.5px;
+      font-size: 0.96875rem;
+      text-wrap: pretty;
     }
     .contact-box {
       background: var(--surface);
@@ -439,7 +681,7 @@
     }
     .copy-feedback {
       font-family: var(--mono);
-      font-size: 12.5px;
+      font-size: 0.78125rem;
       color: var(--ok);
       min-height: 18px;
     }
@@ -447,62 +689,99 @@
     footer {
       padding: 28px 0 40px;
       border-top: 1px solid var(--line);
-      font-size: 13.5px;
+      font-size: 0.84375rem;
       color: var(--ink3);
     }
     .foot-row {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 16px;
       flex-wrap: wrap;
     }
+    .foot-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .foot-links a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .foot-links a:hover { color: var(--ink); }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
     }
 
-    @media (max-width: 820px) {
-      .hero { padding: 48px 0 40px; }
+    /* Tablet layout */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 32px; }
+      .proj.flagship { grid-template-columns: 1fr; gap: 22px; }
+      .proj.half-wide,
+      .proj.half-narrow { grid-column: span 6; }
+      .ledger-row { grid-template-columns: 44px minmax(0, 0.85fr) minmax(0, 1.25fr); gap: 18px; }
+    }
+
+    /* Mobile layout */
+    @media (max-width: 640px) {
+      header { position: static; backdrop-filter: none; background: var(--bg); }
+      .nav-bar { flex-wrap: wrap; padding: 10px 0; gap: 8px; }
+      .wrap { padding: 0 18px; }
+      .hero { padding: 44px 0 36px; }
+      section.block { padding: 44px 0; }
       .hero-grid,
-      .proj.flagship,
       .ledger-row,
-      .contact-grid { grid-template-columns: 1fr; gap: 20px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 18px; }
+      .proj, .proj.flagship { padding: 20px; }
       .proj.half-wide,
       .proj.half-narrow { grid-column: span 12; }
-      .nav-bar { flex-wrap: wrap; padding: 10px 0; }
-      .nav-link, .theme-btn, .filter-btn { min-height: 44px; }
-      .wrap { padding: 0 18px; }
+    }
+
+    @media (max-width: 480px) {
+      .spec-row { flex-direction: column; align-items: flex-start; gap: 2px; }
+      .spec-v { text-align: left; }
     }
   </style>
 </head>
-<body>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="liveStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
   <header>
     <div class="wrap nav-bar">
       <a class="brand" href="#top" aria-label="Rizqi Aulia Widianto home">
-        <span class="brand-mark" aria-hidden="true">R</span>
+        <span class="brand-mark" aria-hidden="true">RW</span>
         <span>Rizqi Aulia Widianto</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link" href="#work">Work</a>
         <a class="nav-link" href="#focus">Capabilities</a>
         <a class="nav-link" href="#contact">Contact</a>
-        <button type="button" class="theme-btn" id="themeBtn" aria-pressed="false">Dark</button>
+        <button type="button" class="theme-btn" id="themeBtn" aria-pressed="false" aria-label="Dark theme">
+          <span id="themeLabel" aria-hidden="true">Dark</span>
+        </button>
       </nav>
     </div>
   </header>
 
-  <main id="top">
+  <main id="main-content" tabindex="-1">
     <section class="hero">
       <div class="wrap hero-grid">
-        <h1>Design Engineer shipping <em>interactive interfaces</em>, motion, and developer tools.</h1>
+        <h1>Design Engineer building <em>accessible interfaces</em>, tactile motion, and developer tools.</h1>
         <div class="hero-side">
           <p class="hero-lead">
-            I work directly with startup founders and engineering teams to turn complex workflows into fast, keyboard-accessible web software and code-driven motion.
+            I partner with startup founders and product engineers to build keyboard-first web software, crisp UI motion, and small open-source developer tools.
           </p>
           <span class="avail-line">
             <span class="avail-dot" aria-hidden="true"></span>
-            Remote worldwide (Indonesia, UTC+7 · US &amp; EU overlap)
+            <span id="jakartaClock">Jakarta (UTC+7) · Remote worldwide · US &amp; EU overlap</span>
           </span>
           <div class="cta-row">
             <a class="btn-primary" href="#work">Inspect live work</a>
@@ -517,82 +796,95 @@
         <div class="sec-head">
           <h2 id="work-heading">Selected work</h2>
           <div class="filter-bar" role="group" aria-label="Filter projects by discipline">
-            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (3)</button>
-            <button type="button" class="filter-btn" data-filter="ui" aria-pressed="false">Web UI</button>
-            <button type="button" class="filter-btn" data-filter="motion" aria-pressed="false">Motion &amp; A11y</button>
-            <button type="button" class="filter-btn" data-filter="python" aria-pressed="false">Python CLI</button>
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All <span class="count">3</span></button>
+            <button type="button" class="filter-btn" data-filter="ui" aria-pressed="false">Web UI <span class="count">2</span></button>
+            <button type="button" class="filter-btn" data-filter="motion" aria-pressed="false">Motion <span class="count">1</span></button>
+            <button type="button" class="filter-btn" data-filter="python" aria-pressed="false">Python CLI <span class="count">1</span></button>
           </div>
         </div>
 
-        <div class="work-stack" id="workGrid">
-          <article class="proj flagship" data-cat="ui motion">
-            <div>
+        <div class="work-stack" id="workGrid" data-filtered="false" data-visible-count="3">
+          <article class="proj flagship" data-cat="ui a11y">
+            <div class="proj-body">
               <div class="proj-meta">
                 <span class="tag accent">Live prototype</span>
-                <span class="tag">TypeScript / CSS / A11y</span>
+                <span class="tag">HTML / CSS / JS · A11y</span>
               </div>
-              <h3 style="margin-top:10px;">AgentBus Cockpit UX Exploration</h3>
-              <p style="margin-top:8px;">
-                Interactive Before/After design engineering study for StaysUp's open-source multi-agent cockpit (audited against commit <code>540502b</code>). Demonstrates plan-limit turn recovery without auto-sending and verifies a real light-mode WCAG AA contrast fix.
+              <h3>AgentBus Cockpit UX Exploration</h3>
+              <p>
+                Independent Before/After design engineering study for StaysUp's open-source agent cockpit (audited against commit <code>540502b</code>). Explores plan-limit turn recovery without auto-sending and verifies a real light-mode WCAG AA contrast fix.
               </p>
-              <ul class="proj-points" style="margin-top:10px;">
-                <li>Inline recovery notice surfacing reset time and pre-filling "Continue on Codex" while flagging <code>agentbus#105</code>.</li>
-                <li>Full keyboard accessibility with native <code>&lt;button&gt;</code> disclosures and StaysUp's <code>2px #1A7EF2</code> focus ring.</li>
-                <li>Working Light/Dark themes, mobile drawer, Empty state, and Error retry flow.</li>
+              <ul class="proj-points">
+                <li>Inline recovery notice surfacing reset time and pre-filling "Continue on Codex" while flagging <code>agentbus#105</code> and <code>not_before</code>.</li>
+                <li>Keyboard accessibility with native <code>&lt;button&gt;</code> disclosures and StaysUp's <code>2px #1A7EF2</code> focus ring.</li>
+                <li>Working light and dark themes, mobile drawer, empty state, and stream error retry flow.</li>
               </ul>
-              <div class="proj-actions" style="margin-top:16px;">
-                <a class="btn-primary" href="https://rizqiauliawidianto.github.io/agentbus-cockpit-ux-demo/" target="_blank" rel="noopener noreferrer">Open live demo</a>
-                <a class="btn-secondary" href="https://github.com/rizqiauliawidianto/agentbus-cockpit-ux-demo" target="_blank" rel="noopener noreferrer">View source</a>
+              <div class="proj-actions">
+                <a class="btn-primary" href="https://rizqiauliawidianto.github.io/agentbus-cockpit-ux-demo/" target="_blank" rel="noopener noreferrer">Open live demo <span class="ext-arrow" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in new tab)</span></a>
+                <a class="btn-secondary" href="https://github.com/rizqiauliawidianto/agentbus-cockpit-ux-demo" target="_blank" rel="noopener noreferrer">View source <span class="ext-arrow" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in new tab)</span></a>
               </div>
             </div>
-            <div class="spec-box" aria-label="Measured WCAG AA audit summary">
+            <div class="spec-box" aria-label="Interactive WCAG AA audit specimen">
+              <div class="spec-head">
+                <span class="spec-title">base.css:20 --ink3 audit</span>
+                <div class="spec-seg" role="group" aria-label="Toggle audit specimen state">
+                  <button type="button" class="spec-toggle" data-spec="before" aria-pressed="false">Before</button>
+                  <button type="button" class="spec-toggle" data-spec="after" aria-pressed="true">After</button>
+                </div>
+              </div>
+              <div class="spec-preview" id="specPreview" style="color:#556088;">
+                <span>Muted metadata on --hover (#E7EAF2)</span>
+                <strong id="specBadge">5.11:1 PASS</strong>
+              </div>
               <div class="spec-row">
                 <span class="spec-k">Target commit</span>
                 <span class="spec-v">agentbus-cockpit@540502b</span>
               </div>
               <div class="spec-row">
                 <span class="spec-k">Light --ink3 (main)</span>
-                <span class="spec-v">#606B93 (4.34:1 FAIL)</span>
+                <span class="spec-v bad"><span class="swatch" style="background:#606B93;" aria-hidden="true"></span>#606B93 (4.34:1 FAIL)</span>
               </div>
               <div class="spec-row">
                 <span class="spec-k">Light --ink3 (fix)</span>
-                <span class="spec-v ok">#556088 (5.11:1 PASS)</span>
+                <span class="spec-v ok"><span class="swatch" style="background:#556088;" aria-hidden="true"></span>#556088 (5.11:1 PASS)</span>
               </div>
               <div class="spec-row">
-                <span class="spec-k">States shipped</span>
-                <span class="spec-v">Before/After · Empty · Error</span>
+                <span class="spec-k">Verification</span>
+                <span class="spec-v">18/18 Vitest · clean build</span>
               </div>
             </div>
           </article>
 
-          <article class="proj half-wide" data-cat="motion ui">
+          <article class="proj half-wide" data-cat="ui motion a11y">
             <div class="proj-meta">
               <span class="tag accent">Interactive lab</span>
-              <span class="tag">Motion · Keyboard · WCAG</span>
+              <span class="tag">Motion · ARIA 1.2 · WCAG 2.1</span>
             </div>
             <h3>UI Motion Craft</h3>
             <p>
-              Framework-free interactive component lab focusing on tactile feel and strict accessibility: a fuzzy-search Command Palette (<code>Ctrl+K</code>), a pointer-draggable spring sheet with Escape dismissal, and a live sRGB WCAG AA/AAA contrast inspector.
+              Framework-free interactive component lab built on plain web standards: a WAI-ARIA 1.2 fuzzy Command Palette (<code>Ctrl+K</code>), a velocity-aware pointer-draggable spring sheet with rubber-band damping, and a live IEC 61966-2-1 WCAG contrast inspector.
             </p>
             <div class="proj-actions">
-              <a class="btn-primary" href="https://rizqiauliawidianto.github.io/ui-motion-craft/" target="_blank" rel="noopener noreferrer">Open interactive lab</a>
-              <a class="btn-secondary" href="https://github.com/rizqiauliawidianto/ui-motion-craft" target="_blank" rel="noopener noreferrer">View source</a>
+              <a class="btn-primary" href="https://rizqiauliawidianto.github.io/ui-motion-craft/" target="_blank" rel="noopener noreferrer">Open interactive lab <span class="ext-arrow" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in new tab)</span></a>
+              <a class="btn-secondary" href="https://github.com/rizqiauliawidianto/ui-motion-craft" target="_blank" rel="noopener noreferrer">View source <span class="ext-arrow" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in new tab)</span></a>
             </div>
           </article>
 
           <article class="proj half-narrow" data-cat="python">
             <div class="proj-meta">
               <span class="tag">Python 3 stdlib</span>
-              <span class="tag">10 unit tests · CI</span>
+              <span class="tag">28 unit tests · CI</span>
             </div>
             <h3>Remote Lead Engine</h3>
             <p>
-              Zero-dependency Python CLI suite aggregating remote startup and engineering postings from Hacker News Hiring (Algolia API), Remotive, and Arbeitnow with normalized JSON contracts and offline unit tests.
+              Zero-dependency Python 3 CLI concurrently aggregating and deduplicating remote listings from Hacker News Hiring, Remotive, and Arbeitnow with linear-time HTML parsing and strict JSON contracts.
             </p>
             <div class="proj-actions">
-              <a class="btn-secondary" href="https://github.com/rizqiauliawidianto/remote-lead-engine" target="_blank" rel="noopener noreferrer">View repository</a>
+              <a class="btn-secondary" href="https://github.com/rizqiauliawidianto/remote-lead-engine" target="_blank" rel="noopener noreferrer">View repository <span class="ext-arrow" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in new tab)</span></a>
             </div>
           </article>
+
+          <p class="empty-state" id="emptyState" hidden>No projects match this filter.</p>
         </div>
       </div>
     </section>
@@ -605,26 +897,26 @@
         <div class="ledger">
           <div class="ledger-row">
             <span class="ledger-num">01</span>
-            <h3 class="ledger-title">Interactive Web Products &amp; Dashboards</h3>
+            <h3 class="ledger-title">Interactive web interfaces &amp; UX audits</h3>
             <div>
-              <p class="ledger-desc">Production interfaces, clickable product MVPs, pricing/ROI calculators, and clean client portals built with strict accessibility, resilient states, and responsive mobile layouts.</p>
-              <div class="ledger-stack">TypeScript · React · Next.js · Tailwind CSS · WCAG AA</div>
+              <p class="ledger-desc">Before/After product prototypes, design-system token audits, keyboard-first inspection workflows, and responsive interfaces verified across light, dark, and compact mobile viewports.</p>
+              <div class="ledger-stack">HTML · CSS · JavaScript · WCAG 2.1 AA · Responsive Systems</div>
             </div>
           </div>
           <div class="ledger-row">
             <span class="ledger-num">02</span>
-            <h3 class="ledger-title">UI Motion &amp; Code-Driven Product Video</h3>
+            <h3 class="ledger-title">Tactile UI motion &amp; accessible primitives</h3>
             <div>
-              <p class="ledger-desc">Micro-interactions, scroll choreography, interactive 3D/WebGL product scenes, and reproducible SaaS product launch teasers rendered directly from code.</p>
-              <div class="ledger-stack">GSAP · Three.js · GLSL · Remotion · HyperFrames · FFmpeg</div>
+              <p class="ledger-desc">WAI-ARIA 1.2 comboboxes, focus-trapped dialogs, pointer-captured gesture sheets with velocity physics, and reduced-motion parity built directly on web platform primitives.</p>
+              <div class="ledger-stack">ARIA 1.2 · Pointer Events · CSS Motion · Focus Management</div>
             </div>
           </div>
           <div class="ledger-row">
             <span class="ledger-num">03</span>
-            <h3 class="ledger-title">Workflow Automation &amp; Internal Tools</h3>
+            <h3 class="ledger-title">Developer CLIs &amp; data pipelines</h3>
             <div>
-              <p class="ledger-desc">Zero-bloat Python CLIs, REST/webhook integrations, data parsing pipelines, and internal ops dashboards replacing fragile spreadsheets and manual steps.</p>
-              <div class="ledger-stack">Python 3 · REST APIs · SQL / JSON · GitHub Actions</div>
+              <p class="ledger-desc">Zero-dependency Python 3 utilities, concurrent REST API aggregators, deterministic parsers, and cross-OS offline test suites verified in GitHub Actions.</p>
+              <div class="ledger-stack">Python 3 stdlib · JSON APIs · Unittest · GitHub Actions</div>
             </div>
           </div>
         </div>
@@ -636,16 +928,23 @@
         <div>
           <h2 id="contact-heading">Work together</h2>
           <p class="contact-lead">
-            Available for fixed-scope Design Engineering sprints, product prototypes, and remote contract or full-time engineering roles (async-first with daily EU/US overlap).
+            Available for focused design engineering contracts, interactive product prototypes, and remote engineering roles (async-first with daily EU and US overlap).
           </p>
         </div>
         <div class="contact-box">
-          <button type="button" class="btn-primary" id="copyEmailBtn">Copy rizqiauliawidianto@gmail.com</button>
+          <button type="button" class="btn-primary" id="copyEmailBtn">
+            <svg id="copyIcon" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>
+            <svg id="checkIcon" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden><path d="M3 8.5l3.5 3.5L13 4.5"/></svg>
+            <span id="copyBtnLabel">Copy rizqiauliawidianto@gmail.com</span>
+          </button>
+          <noscript>
+            <a class="btn-secondary" href="mailto:rizqiauliawidianto@gmail.com">Email rizqiauliawidianto@gmail.com</a>
+          </noscript>
           <div class="cta-row">
-            <a class="btn-secondary" href="https://github.com/rizqiauliawidianto" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a class="btn-secondary" href="https://instagram.com/rizqiwidy" target="_blank" rel="noopener noreferrer">Instagram (@rizqiwidy)</a>
+            <a class="btn-secondary" href="https://github.com/rizqiauliawidianto" target="_blank" rel="noopener noreferrer">GitHub <span class="ext-arrow" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in new tab)</span></a>
+            <a class="btn-secondary" href="https://instagram.com/rizqiwidy" target="_blank" rel="noopener noreferrer">Instagram (@rizqiwidy) <span class="ext-arrow" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in new tab)</span></a>
           </div>
-          <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
+          <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite" aria-atomic="true"></div>
         </div>
       </div>
     </section>
@@ -654,7 +953,10 @@
   <footer>
     <div class="wrap foot-row">
       <span>Rizqi Aulia Widianto · Design Engineer</span>
-      <span>Built without frameworks or external scripts.</span>
+      <span class="foot-links">
+        <span>Press <kbd>T</kbd> to switch theme</span>
+        <a href="https://github.com/rizqiauliawidianto/rizqiauliawidianto.github.io" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in new tab)</span></a>
+      </span>
     </div>
   </footer>
 
@@ -662,40 +964,146 @@
     (function () {
       "use strict";
       const htmlEl = document.documentElement;
+      const themeMeta = document.getElementById("themeColorMeta");
       const themeBtn = document.getElementById("themeBtn");
+      const themeLabel = document.getElementById("themeLabel");
+      const liveStatus = document.getElementById("liveStatus");
+      const workGrid = document.getElementById("workGrid");
+      const emptyState = document.getElementById("emptyState");
       const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
       const projects = Array.from(document.querySelectorAll("#workGrid .proj"));
       const copyBtn = document.getElementById("copyEmailBtn");
+      const copyBtnLabel = document.getElementById("copyBtnLabel");
+      const copyIcon = document.getElementById("copyIcon");
+      const checkIcon = document.getElementById("checkIcon");
       const copyFeedback = document.getElementById("copyFeedback");
+      const clockEl = document.getElementById("jakartaClock");
+      const specToggles = Array.from(document.querySelectorAll(".spec-toggle"));
+      const specPreview = document.getElementById("specPreview");
+      const specBadge = document.getElementById("specBadge");
 
-      themeBtn.addEventListener("click", () => {
+      function announce(el, msg) {
+        el.textContent = "";
+        window.requestAnimationFrame(() => { el.textContent = msg; });
+      }
+
+      // Theme sync + persistence + shortcut
+      function syncThemeUI(theme, shouldAnnounce) {
+        const isDark = theme === "dark";
+        htmlEl.setAttribute("data-theme", theme);
+        themeBtn.setAttribute("aria-pressed", String(isDark));
+        themeLabel.textContent = isDark ? "Light" : "Dark";
+        if (themeMeta) themeMeta.setAttribute("content", isDark ? "#111214" : "#F7F6F2");
+        if (shouldAnnounce) {
+          announce(liveStatus, isDark ? "Dark theme enabled." : "Light theme enabled.");
+        }
+      }
+
+      syncThemeUI(htmlEl.getAttribute("data-theme") === "dark" ? "dark" : "light", false);
+
+      function toggleTheme() {
         const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        htmlEl.setAttribute("data-theme", next);
-        themeBtn.setAttribute("aria-pressed", next === "dark" ? "true" : "false");
-        themeBtn.textContent = next === "dark" ? "Light" : "Dark";
+        try { localStorage.setItem("rw-theme", next); } catch (_e) {}
+        syncThemeUI(next, true);
+      }
+      themeBtn.addEventListener("click", toggleTheme);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+        const tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target && e.target.isContentEditable)) return;
+        if (e.key.toLowerCase() === "t") {
+          toggleTheme();
+        }
       });
 
-      filterBtns.forEach((btn) => {
+      // Live Jakarta time (updated once per minute, tabular numerals)
+      function updateJakartaClock() {
+        if (!clockEl || typeof Intl === "undefined") return;
+        try {
+          const time = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Jakarta",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+          }).format(new Date());
+          clockEl.textContent = "Jakarta · " + time + " WIB (UTC+7) · Remote worldwide";
+        } catch (_e) {}
+      }
+      updateJakartaClock();
+      window.setInterval(updateJakartaClock, 60000);
+
+      // Interactive WCAG specimen toggle inside flagship card
+      specToggles.forEach((btn) => {
         btn.addEventListener("click", () => {
-          const f = btn.dataset.filter;
-          filterBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
-          projects.forEach((card) => {
-            const cats = (card.dataset.cat || "").split(" ");
-            const show = f === "all" || cats.includes(f);
-            card.hidden = !show;
-          });
+          const isAfter = btn.dataset.spec === "after";
+          specToggles.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          specPreview.style.color = isAfter ? "#556088" : "#606B93";
+          specBadge.textContent = isAfter ? "5.11:1 PASS" : "4.34:1 FAIL";
+          announce(liveStatus, isAfter ? "Previewing fixed --ink3 #556088 at 5.11 to 1." : "Previewing main --ink3 #606B93 at 4.34 to 1.");
         });
       });
 
+      // Discipline filter with orphan-free grid adaptation
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const f = btn.dataset.filter;
+          filterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          let visibleCount = 0;
+          projects.forEach((card) => {
+            const cats = (card.dataset.cat || "").split(/\s+/).filter(Boolean);
+            const show = f === "all" || cats.includes(f);
+            card.hidden = !show;
+            if (show) {
+              visibleCount += 1;
+              card.classList.remove("entering");
+              void card.offsetWidth;
+              card.classList.add("entering");
+            }
+          });
+          workGrid.dataset.filtered = f === "all" ? "false" : "true";
+          workGrid.dataset.visibleCount = String(visibleCount);
+          emptyState.hidden = visibleCount > 0;
+          const label = btn.textContent.replace(/\d+/g, "").trim();
+          announce(liveStatus, "Showing " + visibleCount + " project" + (visibleCount === 1 ? "" : "s") + " in " + label + ".");
+        });
+      });
+
+      // Honest clipboard copy with checkmark feedback
+      let resetTimer = null;
       copyBtn.addEventListener("click", async () => {
         const email = "rizqiauliawidianto@gmail.com";
+        let copied = false;
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(email);
+            copied = true;
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = email;
+            ta.setAttribute("readonly", "");
+            ta.style.cssText = "position:fixed;opacity:0;pointer-events:none;";
+            document.body.appendChild(ta);
+            ta.select();
+            copied = document.execCommand("copy");
+            document.body.removeChild(ta);
           }
-          copyFeedback.textContent = "Copied " + email;
         } catch (_err) {
-          copyFeedback.textContent = "Email: " + email;
+          copied = false;
+        }
+        if (copied) {
+          copyIcon.hidden = true;
+          checkIcon.hidden = false;
+          copyBtnLabel.textContent = "Copied to clipboard";
+          announce(copyFeedback, "Copied " + email + " to clipboard.");
+          if (resetTimer) window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(() => {
+            copyIcon.hidden = false;
+            checkIcon.hidden = true;
+            copyBtnLabel.textContent = "Copy " + email;
+          }, 2200);
+        } else {
+          announce(copyFeedback, "Copy unavailable. Email: " + email);
         }
       });
     })();
